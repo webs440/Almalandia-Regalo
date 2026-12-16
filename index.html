@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Almalandia ❄️</title>
+<style>
+:root{--sky:#8ed9f4;--deep:#164b78;--ice:#eaffff;--pink:#ff8fb8;--gold:#ffd76a}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Trebuchet MS,system-ui,sans-serif;color:#173d5b}
+body{background:linear-gradient(#64c5ee 0%,#b9efff 48%,#eafcff 100%)}
+#world{position:absolute;inset:0;perspective:900px;overflow:hidden}
+.skyglow{position:absolute;width:55vw;height:55vw;max-width:600px;max-height:600px;border-radius:50%;background:radial-gradient(circle,#fffbd7aa,transparent 68%);top:-25%;right:5%}
+.moon{position:absolute;right:14%;top:9%;font-size:clamp(48px,8vw,95px);filter:drop-shadow(0 0 25px #fff)}
+.snowfield{position:absolute;inset:43% -15% -20%;background:linear-gradient(#f5ffff,#c9f0fa);border-radius:50% 50% 0 0;box-shadow:0 -20px 55px #fff9}
+.backhill{position:absolute;bottom:33%;width:130%;height:35%;left:-15%;background:#e4f8ff;border-radius:50% 50% 0 0}
+.backhill:after{content:"";position:absolute;right:-10%;top:20%;width:65%;height:100%;background:#d1effa;border-radius:50% 50% 0 0}
+#scene{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .25s}
+.object{position:absolute;transform-style:preserve-3d;cursor:pointer;user-select:none;filter:drop-shadow(0 13px 8px #366d8b30);transition:transform .2s,filter .2s}
+.object:hover{filter:drop-shadow(0 18px 12px #245d824c);transform:translateY(-8px) scale(1.04)}
+.tree{font-size:clamp(65px,10vw,115px);line-height:1}
+.snowman{font-size:clamp(65px,9vw,105px);line-height:1}
+.santa{font-size:clamp(100px,14vw,160px);line-height:1;animation:bob 2.5s ease-in-out infinite}
+.cabin{font-size:clamp(85px,12vw,130px);line-height:1}
+.gift{font-size:clamp(35px,5vw,55px);animation:wiggle 3s ease-in-out infinite}
+#santa{left:42%;bottom:25%}#house{left:7%;bottom:29%}#tree1{left:75%;bottom:27%}#tree2{left:88%;bottom:31%;font-size:75px}#snow1{left:24%;bottom:20%}#snow2{left:62%;bottom:19%;font-size:78px}#gift1{left:52%;bottom:17%}#gift2{left:12%;bottom:18%}#gift3{left:83%;bottom:17%}
+@keyframes bob{50%{translate:0 -10px}}@keyframes wiggle{0%,90%,100%{rotate:0}93%{rotate:-10deg}96%{rotate:10deg}}
+#snow{position:absolute;inset:0;pointer-events:none}
+header{position:absolute;z-index:5;top:16px;left:50%;transform:translateX(-50%);text-align:center;width:min(90%,700px)}
+h1{margin:0;color:white;font-size:clamp(34px,6vw,60px);text-shadow:0 4px 0 #4b9fc7,0 7px 15px #286b8c66;letter-spacing:2px}
+.subtitle{color:#fff;font-weight:bold;text-shadow:0 2px 5px #287aa2;font-size:14px}
+.panel{position:absolute;z-index:6;background:#ffffffdf;backdrop-filter:blur(10px);border:2px solid #fff;border-radius:20px;box-shadow:0 8px 25px #23678c25;padding:12px 15px}
+#topbar{top:16px;left:16px;display:flex;gap:8px;align-items:center}
+.pill{border:0;border-radius:13px;padding:9px 12px;background:#e2f7ff;color:#14547a;font-weight:bold;cursor:pointer}
+.pill:hover{background:#c4efff;transform:translateY(-2px)}
+#stats{top:75px;left:16px;font-weight:bold;font-size:13px;line-height:1.8}
+#tasks{right:16px;top:16px;width:205px}
+#tasks h3{margin:0 0 6px;color:#17618a}
+.task{font-size:12px;margin:6px 0}
+.task.done{color:#18875b;text-decoration:line-through}
+#hint{position:absolute;z-index:6;bottom:18px;left:50%;transform:translateX(-50%);background:#164b78df;color:white;border-radius:30px;padding:10px 18px;font-size:13px;text-align:center;width:max-content;max-width:90%}
+#modal{display:none;position:absolute;z-index:10;inset:0;background:#0b355c88;align-items:center;justify-content:center;padding:18px}
+#modal.show{display:flex}.dialog{background:#fff;border:4px solid #d8f6ff;border-radius:24px;padding:24px;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 60px #092e4b66}
+.dialog h2{margin:0 0 8px;color:#17618a}.dialog p{line-height:1.5}.dialog button{background:#1d86b7;color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:bold;cursor:pointer}
+#shop{display:none;position:absolute;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);width:min(90%,360px);text-align:center}
+#shop.show{display:block}
+#shop .panel{position:static}
+@media(max-width:650px){#tasks{top:auto;bottom:72px;right:10px;width:165px;padding:9px}#stats{top:68px;font-size:11px}#topbar{top:10px;left:10px}header{top:12px}h1{font-size:35px}.subtitle{font-size:11px}#hint{bottom:12px;font-size:11px}#santa{left:39%;bottom:25%}#house{left:2%;bottom:29%}#tree1{left:77%;bottom:27%}}
+</style>
+</head>
+<body>
+<div id="world">
+ <div class="skyglow"></div><div class="moon">🌙</div>
+ <div class="backhill"></div><div class="snowfield"></div>
+ <div id="scene">
+  <div class="object cabin" id="house" data-name="La casita calentita" data-msg="¡Bienvenido a la casita de Almalandia! Aquí puedes descansar después de jugar en la nieve.">🏠</div>
+  <div class="object tree" id="tree1" data-name="Árbol navideño" data-msg="¡Este árbol está lleno de magia! Al tocarlo, sus luces imaginarias empiezan a brillar.">🎄</div>
+  <div class="object tree" id="tree2" data-name="Pino nevado" data-msg="Un pino gigante cubierto de nieve. ¡Parece salido de un cuento!">🌲</div>
+  <div class="object snowman" id="snow1" data-name="Copito, el muñeco" data-msg="¡Hola! Soy Copito. Me encanta hacer nuevos amigos y jugar en la nieve.">☃️</div>
+  <div class="object snowman" id="snow2" data-name="Nevadito" data-msg="Nevadito tiene una misión: encontrar todos los regalos escondidos por Almalandia.">⛄</div>
+  <div class="object santa" id="santa" data-name="Papá Noel" data-msg="¡Jo, jo, jo! ¡Bienvenido a Almalandia! ¿Me ayudas a encontrar los regalos perdidos?">🎅</div>
+  <div class="object gift" id="gift1" data-name="Regalo mágico" data-msg="¡Encontraste un regalo mágico! Ganaste 10 estrellas.">🎁</div>
+  <div class="object gift" id="gift2" data-name="Regalo sorpresa" data-msg="¡Qué suerte! Dentro hay una estrella brillante. Ganaste 10 estrellas.">🎁</div>
+  <div class="object gift" id="gift3" data-name="Regalo escondido" data-msg="¡Lo encontraste! Papá Noel está muy contento. Ganaste 10 estrellas.">🎁</div>
+ </div>
+ <canvas id="snow"></canvas>
+</div>
+<header><h1>❄️ ALMALANDIA ❄️</h1><div class="subtitle">Un mundo mágico de nieve, regalos y aventuras</div></header>
+<div id="topbar" class="panel">
+ <button class="pill" id="music">🔊 Sonido</button><button class="pill" id="snowBtn">❄️ Nieve: ON</button><button class="pill" id="nightBtn">🌙 Noche</button>
+</div>
+<div id="stats" class="panel">⭐ Estrellas: <span id="stars">0</span><br>🎁 Regalos: <span id="gifts">0</span>/3</div>
+<div id="tasks" class="panel"><h3>🎄 Misiones</h3><div class="task" id="t1">⬜ Saluda a Papá Noel</div><div class="task" id="t2">⬜ Conoce a los muñecos</div><div class="task" id="t3">⬜ Encuentra los 3 regalos</div><div class="task" id="t4">⬜ Visita la casita</div></div>
+<div id="hint">👆 ¡Toca los personajes, árboles y regalos para descubrir sorpresas!</div>
+<div id="modal"><div class="dialog"><h2 id="mtitle">¡Hola!</h2><p id="mtext"></p><button id="close">¡Genial!</button></div></div>
+<div id="shop"><div class="panel"><h2>🎅 Taller de Papá Noel</h2><p>¡Gracias por ayudarme! Tu aventura está completa.</p><button class="pill" id="restart">Volver a jugar</button></div></div>
+<script>
+const $=s=>document.querySelector(s);let stars=0,gifts=0,snowOn=true,night=false,musicOn=false,visited=new Set();
+function popup(title,msg){$('#mtitle').textContent=title;$('#mtext').textContent=msg;$('#modal').classList.add('show')}
+$('#close').onclick=()=>$('#modal').classList.remove('show');
+function task(id){const e=$(id);e.classList.add('done');e.textContent='✅ '+e.textContent.replace(/^⬜ /,'')}
+document.querySelectorAll('.object').forEach(el=>el.addEventListener('click',()=>{
+ const id=el.id;
+ if(id.startsWith('gift')){if(!el.dataset.found){el.dataset.found='1';el.style.opacity='.35';el.style.pointerEvents='none';gifts++;stars+=10;$('#gifts').textContent=gifts;$('#stars').textContent=stars;if(gifts===3)task('#t3');}}
+ if(id==='santa')task('#t1');
+ if(id==='snow1'||id==='snow2'){task('#t2')}
+ if(id==='house')task('#t4');
+ if(id.startsWith('gift')&&!el.dataset.counted){el.dataset.counted='1';}
+ let msg=el.dataset.msg;if(id.startsWith('gift')&&el.dataset.found==='1')msg=el.dataset.msg;
+ popup(el.dataset.name,msg);
+ if(gifts===3)$('#shop').classList.add('show');
+}));
+$('#snowBtn').onclick=()=>{snowOn=!snowOn;$('#snowBtn').textContent='❄️ Nieve: '+(snowOn?'ON':'OFF');$('#snow').style.display=snowOn?'block':'none'};
+$('#nightBtn').onclick=()=>{night=!night;document.body.style.background=night?'linear-gradient(#102c58,#315b86 55%,#eafcff)':'linear-gradient(#64c5ee 0%,#b9efff 48%,#eafcff 100%)';$('#nightBtn').textContent=night?'☀️ Día':'🌙 Noche'};
+$('#restart').onclick=()=>location.reload();
+$('#music').onclick=()=>{musicOn=!musicOn;$('#music').textContent=musicOn?'🔇 Silenciar':'🔊 Sonido';if(musicOn){try{const C=window.AudioContext||window.webkitAudioContext;const c=new C();[523,659,784].forEach((f,i)=>{let o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.type='sine';g.gain.value=.035;o.connect(g);g.connect(c.destination);o.start(c.currentTime+i*.18);o.stop(c.currentTime+i*.18+.15)});}catch(e){}}};
+const canvas=$('#snow'),ctx=canvas.getContext('2d');let flakes=[];
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);flakes=Array.from({length:Math.min(180,Math.floor(innerWidth/5))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*3,v:.5+Math.random()*1.8,w:Math.random()*1.2}))}
+function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);if(snowOn){ctx.fillStyle='rgba(255,255,255,.9)';for(const f of flakes){ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.v;f.x+=Math.sin(f.y*.012)*f.w;if(f.y>innerHeight+5){f.y=-5;f.x=Math.random()*innerWidth}}}requestAnimationFrame(draw)}
+addEventListener('resize',resize);resize();draw();
+// Movimiento de cámara suave con el mouse: da sensación de profundidad 3D.
+addEventListener('pointermove',e=>{if(innerWidth>700){let x=(e.clientX/innerWidth-.5)*5,y=(e.clientY/innerHeight-.5)*-3;$('#scene').style.transform=`rotateY(${x}deg) rotateX(${y}deg)`}});
+</script>
+</body></html>
